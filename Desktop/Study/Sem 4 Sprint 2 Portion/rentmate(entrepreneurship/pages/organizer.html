@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organizer Dashboard - RentMate</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+
+        <h2>RentMate</h2>
+
+        <ul>
+    <li>
+        <a href="organizer.html">🏠 Dashboard</a>
+    </li>
+
+    <li>
+        <a href="createevent.html">📅 Create Event</a>
+    </li>
+
+    <li>
+        <a href="smartbuilder.html">🎯 Smart Event Builder</a>
+    </li>
+
+    <li>
+        <a href="professionals.html">📸 Professionals</a>
+    </li>
+    <li>
+        <a href="equipment.html">🎥 Equipment</a>
+    </li>
+    <li>
+        <a href="packages.html">📦 Packages</a>
+    </li>
+    <li>
+    <a href="myresources.html">
+    📋 My Resources
+    </a>
+    </li>
+    </ul>
+
+    </div>
+
+    <div class="main-content">
+
+        <div class="top-bar">
+            <h1>Organizer Dashboard</h1>
+            
+            <p id="welcomeUser"></p>
+            <button class="primary-btn">
+                <a href="createevent.html">
+                    + Create Event
+                </a>
+            </button>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3 id="eventCount">1</h3>
+                <p>Events Created</p>
+            </div>
+
+            <div
+            class="stat-card"
+            onclick="window.location.href='myresources.html'"
+            style="cursor:pointer;">
+
+            <h3 id="resourcesBooked">0</h3>
+
+            <p>Resources Booked</p>
+
+            </div>
+
+            <div class="stat-card">
+                <h3 id="budgetUsed">₹0</h3>
+                <p>Total Budget Used</p>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">
+        Recent Events
+        </h2>
+
+        <div
+        id="recentEventsContainer"
+        class="recent-events-grid">
+
+        </div>
+
+        <h2>Quick Actions</h2>
+
+        <div class="action-grid">
+
+            <div class="action-card">
+                🎯
+                <a href="smartbuilder.html">
+                    <h3>Smart Event Builder</h3>
+                </a>
+            </div>
+
+            <div class="action-card">
+                📸
+                <a href="professionals.html">
+                <h3>Find Professionals</h3>
+                </a>
+            </div>
+
+            <div class="action-card">
+                🎥
+                <a href="equipment.html">
+                <h3>Browse Equipment</h3>
+                </a>
+            </div>
+
+            <div class="action-card">
+                📦
+                <a href="packages.html">
+                <h3>View Packages</h3>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const bookings =
+JSON.parse(
+localStorage.getItem("bookings")
+) || [];
+
+document.getElementById(
+"resourcesBooked"
+).textContent =
+bookings.length;
+
+let totalBudget = 0;
+
+bookings.forEach(booking => {
+
+    totalBudget +=
+    Number(booking.price);
+
+});
+
+document.getElementById(
+"budgetUsed"
+).textContent =
+"₹" +
+totalBudget.toLocaleString();
+
+const events =
+JSON.parse(
+localStorage.getItem("events")
+) || [];
+
+document.getElementById(
+"eventCount"
+).textContent =
+events.length;
+
+const recentEventsContainer =
+document.getElementById(
+"recentEventsContainer"
+);
+
+events.slice(-3).reverse().forEach(event => {
+
+    recentEventsContainer.innerHTML += `
+
+<div class="event-card">
+
+    <h3>
+    ${event.name}
+    </h3>
+
+    <span class="event-type">
+    ${event.type}
+    </span>
+
+    <p>
+    Event Date:
+    ${event.date}
+    </p>
+
+    <p class="event-budget">
+    Budget: ₹${event.budget}
+    </p>
+
+</div>
+
+`;
+
+});
+
+const currentUser =
+JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+if(currentUser){
+
+    document.getElementById(
+    "welcomeUser"
+    ).textContent =
+    "Welcome, " + currentUser.name;
+
+}
+
+</script>
+
+</body>
+</html>

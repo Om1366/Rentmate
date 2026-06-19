@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Event</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="create-event-container">
+
+    <div class="create-event-card">
+
+        <h1>Create New Event</h1>
+
+        <input
+        id="eventName"
+        type="text"
+        placeholder="Event Name">
+
+        <select id="eventType">
+
+            <option>College Fest</option>
+            <option>Birthday</option>
+            <option>Wedding</option>
+            <option>Corporate Event</option>
+
+        </select>
+
+        <input
+        id="eventDate"
+        type="date">
+
+        <input
+        id="eventGuests"
+        type="number"
+        placeholder="Expected Guests">
+
+        <input
+        id="eventBudget"
+        type="number"
+        placeholder="Budget">
+
+        <textarea
+        id="eventDescription"
+        placeholder="Event Description">
+        </textarea>
+
+        <button
+        class="primary-btn"
+        onclick="saveEvent()">
+
+            Continue to Smart Builder
+
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+function saveEvent(){
+
+    const eventData = {
+
+        name:
+        document.getElementById(
+        "eventName"
+        ).value,
+
+        type:
+        document.getElementById(
+        "eventType"
+        ).value,
+
+        date:
+        document.getElementById(
+        "eventDate"
+        ).value,
+
+        guests:
+        document.getElementById(
+        "eventGuests"
+        ).value,
+
+        budget:
+        document.getElementById(
+        "eventBudget"
+        ).value,
+
+        description:
+        document.getElementById(
+        "eventDescription"
+        ).value
+
+    };
+
+    let events =
+    JSON.parse(
+    localStorage.getItem("events")
+    ) || [];
+
+    events.push(eventData);
+
+    localStorage.setItem(
+        "events",
+        JSON.stringify(events)
+    );
+
+    window.location.href =
+    "smartbuilder.html";
+
+}
+
+</script>
+
+</body>
+</html>

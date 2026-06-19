@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Event Packages</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="listing-page">
+
+    <h1>📦 Event Packages</h1>
+
+    <div
+    class="listing-grid"
+    id="packagesContainer">
+
+    </div>
+
+</div>
+
+<script>
+
+const listings =
+JSON.parse(
+localStorage.getItem("listings")
+) || [];
+
+const container =
+document.getElementById(
+"packagesContainer"
+);
+
+const packages =
+listings.filter(
+listing => listing.type === "package"
+);
+
+if(packages.length === 0){
+
+    container.innerHTML = `
+
+    <div class="listing-card">
+
+        <h3>No Packages Available</h3>
+
+        <p>
+        Providers haven't added any packages yet.
+        </p>
+
+    </div>
+
+    `;
+
+}
+
+packages.forEach((packageData,index) => {
+
+    container.innerHTML += `
+
+    <div class="listing-card">
+
+        <h3>
+        ${packageData.name}
+        </h3>
+
+        <p>
+        Category:
+        ${packageData.category}
+        </p>
+
+        <p>
+        ${packageData.description}
+        </p>
+
+        <p>
+        <strong>Includes:</strong><br>
+        ${packageData.includes}
+        </p>
+
+        <h4>
+        ₹${packageData.price}
+        </h4>
+
+        <button
+        class="primary-btn"
+        onclick="bookPackage(${index})">
+
+            Book Package
+
+        </button>
+
+    </div>
+
+    `;
+
+});
+
+function bookPackage(index){
+
+    const packageData =
+    packages[index];
+
+    let bookings =
+    JSON.parse(
+    localStorage.getItem("bookings")
+    ) || [];
+
+    bookings.push({
+
+        name: packageData.name,
+
+        category: packageData.category,
+
+        price: packageData.price,
+
+        type: packageData.type,
+
+        bookingDate:
+        new Date().toLocaleDateString()
+
+    });
+
+    localStorage.setItem(
+        "bookings",
+        JSON.stringify(bookings)
+    );
+
+    alert(
+        "Package Booked Successfully!"
+    );
+
+}
+
+</script>
+
+</body>
+</html>

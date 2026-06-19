@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bookings</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="listing-page">
+
+<h1>📦 Bookings</h1>
+
+<div class="listing-grid">
+
+    <div
+    class="listing-grid"
+    id="bookingsContainer">
+
+    </div>
+
+
+</div>
+
+</div>
+
+<script>
+
+const bookings =
+JSON.parse(
+localStorage.getItem("bookings")
+) || [];
+
+const container =
+document.getElementById(
+"bookingsContainer"
+);
+
+if(bookings.length === 0){
+
+    container.innerHTML = `
+
+    <div class="listing-card">
+
+        <h3>
+        No Bookings Yet
+        </h3>
+
+    </div>
+
+    `;
+
+}
+
+bookings.forEach(booking => {
+
+    container.innerHTML += `
+
+    <div class="listing-card">
+
+        <h3>
+        ${booking.name}
+        </h3>
+
+        <p>
+        ${booking.category}
+        </p>
+
+        <p>
+        ₹${booking.price}
+        </p>
+
+        <p>
+        ${booking.bookingDate}
+        </p>
+
+    </div>
+
+    `;
+
+});
+
+</script>
+
+</body>
+</html>

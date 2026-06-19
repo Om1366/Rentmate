@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Provider Dashboard - RentMate</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+
+        <h2>RentMate</h2>
+
+        <ul>
+            <li><a href="provider.html">🏠 Dashboard</a></li>
+
+            <li><a href="addservice.html">➕ Add Service</a></li>
+
+            <li><a href="addequipment.html">🎥 Add Equipment</a></li>
+
+            <li><a href="addpackage.html">📦 Add Package</a></li>
+
+            <li><a href="listings.html">📋 My Listings</a></li>
+
+            <li><a href="bookings.html">📦 Bookings</a></li>
+
+            <li><a href="earnings.html">💰 Earnings</a></li>
+        </ul>
+
+    </div>
+
+    <div class="main-content">
+
+        <div class="top-bar">
+
+    <div>
+
+        <h1>Provider Dashboard</h1>
+
+        <p id="welcomeUser"></p>
+
+    </div>
+
+    <button
+        class="primary-btn"
+        onclick="window.location.href='addlisting.html'">
+
+        + Add Listing
+
+    </button>
+
+</div>
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3 id="totalListings">0</h3>
+                <p>Total Listings</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="bookingCount">0</h3>
+                <p>Bookings Received</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="totalEarnings">₹0</h3>
+                <p>Earnings</p>
+            </div>
+
+        </div>
+
+        <h2>Your Services</h2>
+
+        <div
+        class="action-grid"
+        id="servicesContainer">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const listings =
+JSON.parse(
+localStorage.getItem("listings")
+) || [];
+
+document.getElementById(
+"totalListings"
+).textContent = listings.length;
+
+const servicesContainer =
+document.getElementById(
+"servicesContainer"
+);
+
+listings.forEach(listing => {
+
+    let icon = "📦";
+
+    if(listing.type === "service"){
+        icon = "📸";
+    }
+
+    if(listing.type === "equipment"){
+        icon = "🎥";
+    }
+
+    if(listing.type === "package"){
+        icon = "📦";
+    }
+
+    servicesContainer.innerHTML += `
+
+        <div class="action-card">
+
+            ${icon}
+
+            <h3>
+            ${listing.name}
+            </h3>
+
+            <span class="type-badge">
+            ${listing.type}
+            </span>
+
+        </div>
+
+    `;
+
+});
+
+const bookings =
+JSON.parse(
+localStorage.getItem("bookings")
+) || [];
+
+document.getElementById(
+"bookingCount"
+).textContent =
+bookings.length;
+
+let totalEarnings = 0;
+
+bookings.forEach(booking => {
+
+    totalEarnings +=
+    Number(booking.price);
+
+});
+
+document.getElementById(
+"totalEarnings"
+).textContent =
+"₹" + totalEarnings.toLocaleString();
+
+const currentUser =
+JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+if(currentUser){
+
+    document.getElementById(
+    "welcomeUser"
+    ).textContent =
+    "Welcome, " + currentUser.name;
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Edit Service</title>
+
+<link rel="stylesheet"
+href="../style.css">
+
+</head>
+
+<body>
+
+<div class="create-event-container">
+
+<div class="create-event-card">
+
+<h1>Edit Service</h1>
+
+<input
+id="serviceName"
+type="text">
+
+<select id="serviceCategory">
+
+<option>Photography</option>
+
+<option>Anchoring</option>
+
+<option>Decoration</option>
+
+<option>Videography</option>
+
+</select>
+
+<input
+id="servicePrice"
+type="number">
+
+<textarea
+id="serviceDescription">
+</textarea>
+
+<button
+class="primary-btn"
+onclick="updateService()">
+
+Update Service
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let services =
+JSON.parse(localStorage.getItem("services"))
+|| [];
+
+const editIndex =
+localStorage.getItem("editIndex");
+
+const service =
+services[editIndex];
+
+document.getElementById(
+"serviceName"
+).value = service.name;
+
+document.getElementById(
+"serviceCategory"
+).value = service.category;
+
+document.getElementById(
+"servicePrice"
+).value = service.price;
+
+document.getElementById(
+"serviceDescription"
+).value = service.description;
+
+function updateService(){
+
+    services[editIndex] = {
+
+        name:
+        document.getElementById(
+        "serviceName"
+        ).value,
+
+        category:
+        document.getElementById(
+        "serviceCategory"
+        ).value,
+
+        price:
+        document.getElementById(
+        "servicePrice"
+        ).value,
+
+        description:
+        document.getElementById(
+        "serviceDescription"
+        ).value
+
+    };
+
+    localStorage.setItem(
+        "services",
+        JSON.stringify(services)
+    );
+
+    window.location.href =
+    "listings.html";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Equipment</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="create-event-container">
+
+<div class="create-event-card">
+
+<h1>Add Equipment</h1>
+
+<input
+id="equipmentName"
+type="text"
+placeholder="Equipment Name">
+
+<select id="equipmentCategory">
+
+    <option>Camera</option>
+    <option>Projector</option>
+    <option>Sound System</option>
+    <option>Lighting</option>
+
+</select>
+
+<input
+id="equipmentPrice"
+type="number"
+placeholder="Rental Price Per Day">
+
+<textarea
+id="equipmentDescription"
+placeholder="Equipment Description">
+</textarea>
+
+<button
+class="primary-btn"
+onclick="saveEquipment()">
+
+Add Equipment
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function saveEquipment(){
+
+    const equipment = {
+
+        type: "equipment",
+
+        name:
+        document.getElementById(
+        "equipmentName"
+        ).value,
+
+        category:
+        document.getElementById(
+        "equipmentCategory"
+        ).value,
+
+        price:
+        document.getElementById(
+        "equipmentPrice"
+        ).value,
+
+        description:
+        document.getElementById(
+        "equipmentDescription"
+        ).value
+
+    };
+
+    let listings =
+    JSON.parse(
+    localStorage.getItem("listings")
+    ) || [];
+
+    listings.push(equipment);
+
+    localStorage.setItem(
+    "listings",
+    JSON.stringify(listings)
+    );
+
+    alert("Equipment Added!");
+
+    window.location.href =
+    "listings.html";
+}
+
+</script>
+
+</body>
+</html>

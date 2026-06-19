@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Professionals - RentMate</title>
+
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="listing-page">
+
+    <h1>📸 Event Professionals</h1>
+
+    <div class="listing-grid">
+
+        <div
+        class="listing-grid"
+        id="professionalsContainer">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const listings =
+JSON.parse(
+localStorage.getItem("listings")
+) || [];
+
+const container =
+document.getElementById(
+"professionalsContainer"
+);
+
+const services =
+listings.filter(
+listing => listing.type === "service"
+);
+
+services.forEach((service,index) => {
+
+    container.innerHTML += `
+
+    <div class="listing-card">
+
+        <h3>
+        ${service.name}
+        </h3>
+
+        <p>
+        Category:
+        ${service.category}
+        </p>
+
+        <p>
+        ₹${service.price}
+        </p>
+
+        <p>
+        ${service.description}
+        </p>
+
+       <button
+        class="primary-btn"
+        onclick="bookListing(${index})">
+
+            Book Now
+
+        </button>
+
+    </div>
+
+    `;
+
+});
+
+function bookListing(index){
+
+    const service = services[index];
+
+    let bookings =
+    JSON.parse(
+    localStorage.getItem("bookings")
+    ) || [];
+
+    bookings.push({
+
+        name: service.name,
+
+        category: service.category,
+
+        price: service.price,
+
+        type: service.type,
+
+        bookingDate:
+        new Date().toLocaleDateString()
+
+    });
+
+    localStorage.setItem(
+        "bookings",
+        JSON.stringify(bookings)
+    );
+
+    alert(
+        "Booking Successful!"
+    );
+
+}
+
+</script>
+
+</body>
+</html>

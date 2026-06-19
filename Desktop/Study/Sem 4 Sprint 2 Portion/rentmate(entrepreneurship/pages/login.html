@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RentMate Login</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="back-home-container">
+    <button
+        class="back-home-btn"
+        onclick="window.location.href='../index.html'">
+        ← Back to Home
+    </button>
+</div>
+
+<div class="auth-container">
+
+    <div class="auth-box">
+
+        <h1>Welcome Back</h1>
+
+        <p>Login to RentMate</p>
+
+        <form>
+
+            <input
+            id="loginEmail"
+            type="email"
+            placeholder="Email">
+
+            <input
+            id="loginPassword"
+            type="password"
+            placeholder="Password">
+
+            <button
+            type="button"
+            onclick="loginUser()">
+
+                Login
+
+</button>
+
+        </form>
+
+        <a href="signup.html">
+            Create New Account
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+function loginUser(){
+
+    const email =
+    document.getElementById(
+    "loginEmail"
+    ).value;
+
+    const password =
+    document.getElementById(
+    "loginPassword"
+    ).value;
+
+    const users =
+    JSON.parse(
+    localStorage.getItem("users")
+    ) || [];
+
+    const user =
+    users.find(u =>
+
+        u.email === email &&
+        u.password === password
+
+    );
+
+    if(!user){
+
+        alert(
+            "Invalid Email or Password"
+        );
+
+        return;
+
+    }
+
+    localStorage.setItem(
+        "currentUser",
+        JSON.stringify(user)
+    );
+
+    if(user.role === "organizer"){
+
+        window.location.href =
+        "organizer.html";
+
+    }
+
+    else{
+
+        window.location.href =
+        "provider.html";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

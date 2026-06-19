@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Service</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="create-event-container">
+
+<div class="create-event-card">
+
+<h1>Add Service</h1>
+
+<input
+id="serviceName"
+type="text"
+placeholder="Service Name">
+
+<select id="serviceCategory">
+
+    <option>Photography</option>
+    <option>Anchoring</option>
+    <option>Decoration</option>
+    <option>Videography</option>
+
+</select>
+
+<input
+id="servicePrice"
+type="number"
+placeholder="Price">
+
+<textarea
+id="serviceDescription"
+placeholder="Service Description"></textarea>
+
+<button
+class="primary-btn"
+onclick="saveService()">
+
+Add Service
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function saveService(){
+
+    const service = {
+
+        name: document.getElementById("serviceName").value,
+
+        category: document.getElementById("serviceCategory").value,
+
+        price: document.getElementById("servicePrice").value,
+
+        description: document.getElementById("serviceDescription").value
+
+    };
+
+    let listings =
+    JSON.parse(
+    localStorage.getItem("listings")
+    )
+    || [];
+
+    service.type = "service";
+
+    listings.push(service);
+
+    localStorage.setItem(
+    "listings",
+    JSON.stringify(listings)
+    );
+
+    alert("Service Added Successfully!");
+
+    window.location.href="listings.html";
+}
+
+</script>
+</body>
+</html>

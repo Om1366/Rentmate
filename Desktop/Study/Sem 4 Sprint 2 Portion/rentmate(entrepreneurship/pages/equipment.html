@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<title>Equipment Marketplace</title>
+
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="listing-page">
+
+    <h1>🎥 Equipment Marketplace</h1>
+
+    <div
+    class="listing-grid"
+    id="equipmentContainer">
+
+    </div>
+
+</div>
+
+<script>
+
+const listings =
+JSON.parse(
+localStorage.getItem("listings")
+) || [];
+
+const container =
+document.getElementById(
+"equipmentContainer"
+);
+
+const equipments =
+listings.filter(
+listing => listing.type === "equipment"
+);
+
+if(equipments.length === 0){
+
+    container.innerHTML = `
+    
+    <div class="listing-card">
+        <h3>No Equipment Available</h3>
+        <p>
+        Providers haven't added any equipment yet.
+        </p>
+    </div>
+
+    `;
+
+}
+equipments.forEach((equipment,index) => {
+
+    container.innerHTML += `
+
+    <div class="listing-card">
+
+        <h3>
+        ${equipment.name}
+        </h3>
+
+        <p>
+        Category:
+        ${equipment.category}
+        </p>
+
+        <p>
+        ₹${equipment.price}
+        </p>
+
+        <p>
+        ${equipment.description}
+        </p>
+
+        <button
+        class="primary-btn"
+        onclick="bookEquipment(${index})">
+
+            Book Now
+
+        </button>
+
+    </div>
+
+    `;
+
+});
+
+function bookEquipment(index){
+
+    const equipment =
+    equipments[index];
+
+    let bookings =
+    JSON.parse(
+    localStorage.getItem("bookings")
+    ) || [];
+
+    bookings.push({
+
+        name: equipment.name,
+
+        category: equipment.category,
+
+        price: equipment.price,
+
+        type: equipment.type,
+
+        bookingDate:
+        new Date().toLocaleDateString()
+
+    });
+
+    localStorage.setItem(
+        "bookings",
+        JSON.stringify(bookings)
+    );
+
+    alert(
+        "Equipment Booked Successfully!"
+    );
+
+}
+
+</script>
+
+</body>
+</html>

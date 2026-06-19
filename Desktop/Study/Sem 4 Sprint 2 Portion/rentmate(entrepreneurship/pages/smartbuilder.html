@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Event Builder</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="builder-container">
+
+    <div class="builder-card">
+
+        <h1>🎯 Smart Event Builder</h1>
+
+        <p>
+            Generate a complete event setup based on your requirements.
+        </p>
+
+        <input
+        type="text"
+        placeholder="Event Name">
+
+        <select id="eventType">
+            <option>College Fest</option>
+            <option>Wedding</option>
+            <option>Birthday Party</option>
+            <option>Corporate Event</option>
+        </select>
+
+        <input
+        id="eventBudget"
+        type="number"
+        placeholder="Budget">
+
+        <input
+        type="number"
+        placeholder="Number of Guests">
+
+        <button
+        class="primary-btn"
+        onclick="generateRecommendations()">
+
+            Generate Event Plan
+
+        </button>
+    </div>
+
+    <div
+class="recommendation-card">
+
+    <h2>
+    Recommended Resources
+    </h2>
+
+    <div id="recommendationContainer">
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+function generateRecommendations(){
+
+    const budget =
+    Number(
+    document.getElementById(
+    "eventBudget"
+    ).value
+    );
+
+    const eventType =
+    document.getElementById(
+    "eventType"
+    ).value;
+
+    const listings =
+    JSON.parse(
+    localStorage.getItem("listings")
+    ) || [];
+
+    const container =
+    document.getElementById(
+    "recommendationContainer"
+    );
+
+    container.innerHTML = "";
+
+    let recommendationText = "";
+
+if(eventType === "College Fest"){
+
+    recommendationText =
+    "Recommended focus: Complete event packages for large-scale college events.";
+
+}
+
+if(eventType === "Wedding"){
+
+    recommendationText =
+    "Recommended focus: Photography and premium event services.";
+
+}
+
+if(eventType === "Birthday Party"){
+
+    recommendationText =
+    "Recommended focus: Entertainment and basic event setup.";
+
+}
+
+if(eventType === "Corporate Event"){
+
+    recommendationText =
+    "Recommended focus: Equipment and professional event resources.";
+
+}
+
+container.innerHTML = `
+
+<div class="listing-card">
+
+    <h3>
+    AI Recommendation
+    </h3>
+
+    <p>
+    ${recommendationText}
+    </p>
+
+</div>
+
+`;
+
+    let totalCost = 0;
+
+    let filteredListings =
+    listings.filter(
+    listing =>
+    Number(listing.price) <= budget
+    );
+
+    if(eventType === "College Fest"){
+
+        filteredListings.sort((a,b)=>{
+
+            if(a.type === "package") return -1;
+            if(b.type === "package") return 1;
+
+            return 0;
+
+        });
+
+    }
+
+    if(eventType === "Wedding"){
+
+        filteredListings.sort((a,b)=>{
+
+            if(a.type === "service") return -1;
+            if(b.type === "service") return 1;
+
+            return 0;
+
+        });
+
+    }
+
+    if(eventType === "Birthday Party"){
+
+        filteredListings.sort((a,b)=>{
+
+            if(a.type === "service") return -1;
+            if(b.type === "service") return 1;
+
+            return 0;
+
+        });
+
+    }
+
+    if(eventType === "Corporate Event"){
+
+        filteredListings.sort((a,b)=>{
+
+            if(a.type === "equipment") return -1;
+            if(b.type === "equipment") return 1;
+
+            return 0;
+
+        });
+
+    }
+
+    if(filteredListings.length === 0){
+
+        container.innerHTML = `
+
+        <div class="listing-card">
+
+            <h3>
+            No Recommendations Found
+            </h3>
+
+            <p>
+            Try increasing your budget.
+            </p>
+
+        </div>
+
+        `;
+
+        return;
+    }
+
+
+
+    filteredListings.forEach(listing => {
+
+        totalCost +=
+        Number(listing.price);
+
+        let icon = "📦";
+
+        if(listing.type === "service"){
+            icon = "📸";
+        }
+
+        if(listing.type === "equipment"){
+            icon = "🎥";
+        }
+
+        if(listing.type === "package"){
+            icon = "📦";
+        }
+
+        container.innerHTML += `
+
+        <div class="listing-card">
+
+            <h3>
+            ${icon} ${listing.name}
+            </h3>
+
+            <p>
+            Type: ${listing.type}
+            </p>
+
+            <p>
+            ₹${listing.price}
+            </p>
+
+        </div>
+
+        `;
+
+    });
+
+    container.innerHTML += `
+
+    <div class="listing-card">
+
+        <h3>
+        Estimated Cost
+        </h3>
+
+        <p>
+        ₹${totalCost.toLocaleString()}
+        </p>
+
+        <p>
+        Event Type:
+        ${eventType}
+        </p>
+
+    </div>
+
+    `;
+
+}
+
+</script>
+
+</body>
+</html>

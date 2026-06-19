@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Add Package</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="create-event-container">
+
+    <div class="create-event-card">
+
+        <h1>📦 Create Package</h1>
+
+        <input
+id="packageName"
+type="text"
+placeholder="Package Name">
+
+<select id="packageCategory">
+    <option>College Fest Package</option>
+    <option>Wedding Package</option>
+    <option>Birthday Package</option>
+    <option>Corporate Package</option>
+    <option>Custom Package</option>
+</select>
+
+<textarea
+id="packageDescription"
+placeholder="Package Description">
+</textarea>
+
+<textarea
+id="packageIncludes"
+placeholder="Included Services & Equipment">
+</textarea>
+
+<input
+id="packagePrice"
+type="number"
+placeholder="Package Price">
+
+        <button
+        class="primary-btn"
+        onclick="savePackage()">
+
+        Create Package
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function savePackage(){
+
+    const packageData = {
+
+        type: "package",
+
+        name:
+        document.getElementById(
+        "packageName"
+        ).value,
+
+        category:
+        document.getElementById(
+        "packageCategory"
+        ).value,
+
+        description:
+        document.getElementById(
+        "packageDescription"
+        ).value,
+
+        includes:
+        document.getElementById(
+        "packageIncludes"
+        ).value,
+
+        price:
+        document.getElementById(
+        "packagePrice"
+        ).value
+
+    };
+
+    let listings =
+    JSON.parse(
+    localStorage.getItem("listings")
+    ) || [];
+
+    listings.push(packageData);
+
+    localStorage.setItem(
+        "listings",
+        JSON.stringify(listings)
+    );
+
+    alert("Package Added!");
+
+    window.location.href =
+    "listings.html";
+}
+
+</script>
+
+</body>
+</html>

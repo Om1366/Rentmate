@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Listings</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="listing-page">
+
+<h1>📋 My Listings</h1>
+
+<div class="listing-grid">
+
+<div
+class="listing-grid"
+id="listingsContainer">
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+let listings =
+JSON.parse(
+localStorage.getItem("listings")
+)
+|| [];
+console.log(listings);
+
+const container =
+document.getElementById("listingsContainer");
+
+renderListings();
+
+function renderListings(){
+
+    container.innerHTML = "";
+
+    listings.forEach((service,index)=>{
+
+        container.innerHTML += `
+
+        <div class="listing-card">
+
+            <h3>${service.name}</h3>
+
+<p>
+Category:
+${service.category}
+</p>
+
+<p>
+<span class="type-badge">
+${service.type}
+</span>
+</p>
+
+<p>
+₹${service.price}
+</p>
+
+<p>
+${service.description || ""}
+</p>
+
+${
+service.includes
+?
+`<p>
+Includes:
+${service.includes}
+</p>`
+:
+""
+}
+
+            <button
+            class="primary-btn"
+            onclick="editService(${index})">
+
+                Edit
+
+            </button>
+
+            <button
+            class="delete-btn"
+            onclick="deleteService(${index})">
+
+                Delete
+
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+function deleteService(index){
+
+    listings.splice(index,1);
+
+    localStorage.setItem(
+        "listings",
+        JSON.stringify(listings)
+    );
+
+    renderListings();
+
+}
+
+function editService(index){
+
+    localStorage.setItem(
+        "editIndex",
+        index
+    );
+
+    window.location.href =
+    "editservice.html";
+
+}
+
+</script>
+</body>
+</html>

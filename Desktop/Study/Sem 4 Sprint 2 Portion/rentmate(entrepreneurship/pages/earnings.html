@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Earnings</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="listing-page">
+
+    <h1>💰 Earnings Overview</h1>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3 id="totalEarnings">₹0</h3>
+            <p>Total Earnings</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="completedBookings">0</h3>
+            <p>Completed Bookings</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="avgBooking">₹0</h3>
+            <p>Average Booking Value</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const bookings =
+JSON.parse(
+localStorage.getItem("bookings")
+) || [];
+
+let totalEarnings = 0;
+
+bookings.forEach(booking => {
+
+    totalEarnings +=
+    Number(booking.price);
+
+});
+
+document.getElementById(
+"totalEarnings"
+).textContent =
+"₹" + totalEarnings.toLocaleString();
+
+document.getElementById(
+"completedBookings"
+).textContent =
+bookings.length;
+
+let averageBooking = 0;
+
+if(bookings.length > 0){
+
+    averageBooking =
+    totalEarnings /
+    bookings.length;
+
+}
+
+document.getElementById(
+"avgBooking"
+).textContent =
+"₹" +
+Math.round(
+averageBooking
+).toLocaleString();
+
+</script>
+
+</body>
+</html>

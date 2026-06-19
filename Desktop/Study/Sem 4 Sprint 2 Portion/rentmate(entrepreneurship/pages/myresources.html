@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<title>My Resources</title>
+
+<link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+<div class="listing-page">
+
+    <h1>📋 My Resources</h1>
+
+    <div
+    class="listing-grid"
+    id="resourcesContainer">
+
+    </div>
+
+</div>
+
+<script>
+
+const bookings =
+JSON.parse(
+localStorage.getItem("bookings")
+) || [];
+
+const container =
+document.getElementById(
+"resourcesContainer"
+);
+
+if(bookings.length === 0){
+
+    container.innerHTML = `
+
+    <div class="listing-card">
+
+        <h3>
+        No Resources Booked Yet
+        </h3>
+
+        <p>
+        Book services, equipment, or packages
+        to see them here.
+        </p>
+
+    </div>
+
+    `;
+
+}
+
+bookings.forEach(booking => {
+
+    let icon = "📦";
+
+    if(booking.type === "service"){
+        icon = "📸";
+    }
+
+    if(booking.type === "equipment"){
+        icon = "🎥";
+    }
+
+    if(booking.type === "package"){
+        icon = "📦";
+    }
+
+    container.innerHTML += `
+
+    <div class="listing-card">
+
+        <h3>
+        ${icon} ${booking.name}
+        </h3>
+
+        <p>
+        Type:
+        ${booking.type}
+        </p>
+
+        <p>
+        Category:
+        ${booking.category}
+        </p>
+
+        <p>
+        Amount:
+        ₹${booking.price}
+        </p>
+
+        <p>
+        Booked On:
+        ${booking.bookingDate}
+        </p>
+
+    </div>
+
+    `;
+
+});
+
+</script>
+
+</body>
+</html>

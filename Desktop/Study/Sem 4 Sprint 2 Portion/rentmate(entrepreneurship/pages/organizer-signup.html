@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Organizer Signup</title>
+
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-box">
+
+        <h1>Organizer Signup</h1>
+
+        <input
+        id="fullName"
+        type="text"
+        placeholder="Full Name">
+
+        <input
+        id="email"
+        type="email"
+        placeholder="Email">
+
+        <input
+        id="password"
+        type="password"
+        placeholder="Password">
+
+        <button
+        onclick="signupOrganizer()">
+
+            Create Organizer Account
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function signupOrganizer(){
+
+    const user = {
+
+        name:
+        document.getElementById(
+        "fullName"
+        ).value,
+
+        email:
+        document.getElementById(
+        "email"
+        ).value,
+
+        password:
+        document.getElementById(
+        "password"
+        ).value,
+
+        role: "organizer"
+
+    };
+
+    let users =
+    JSON.parse(
+    localStorage.getItem("users")
+    ) || [];
+
+    users.push(user);
+
+    localStorage.setItem(
+        "users",
+        JSON.stringify(users)
+    );
+
+    alert(
+        "Organizer Account Created!"
+    );
+
+    window.location.href =
+    "login.html";
+
+}
+
+</script>
+
+</body>
+</html>
